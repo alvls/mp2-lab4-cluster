@@ -1,0 +1,14 @@
+# ninja log v6
+8	677	8171600848914987	CMakeFiles/cluster_lib.dir/src/cluster.cpp.obj	f73d3375e6da0dfb
+28	855	8171600849113301	CMakeFiles/run_tests.dir/test/test_main.cpp.obj	8a1006482d50d027
+38	861	8171600849213611	CMakeFiles/run_tests.dir/test/test_queue.cpp.obj	b36fc7298d7cd279
+679	863	8171600855626608	cluster_lib.lib	3151ddfe9bd3c9a7
+49	975	8171600849328942	CMakeFiles/run_tests.dir/test/test_cluster.cpp.obj	217fa95214138362
+18	1591	8171600849017645	gtest/CMakeFiles/gtest.dir/gtest-all.cc.obj	8ceba56d20fdd5c4
+1594	1670	8171600864772568	gtest/gtest.lib	8efd78bc655c45ec
+1670	2380	8171600865535317	run_tests.exe	22befb541e9c27f8
+8	524	8171601522687289	CMakeFiles/cluster_lib.dir/src/cluster.cpp.obj	f73d3375e6da0dfb
+525	600	8171601527862497	cluster_lib.lib	3151ddfe9bd3c9a7
+600	828	8171601528617323	run_tests.exe	22befb541e9c27f8
+8	490	8171601628038010	CMakeFiles/sample_cluster.dir/samples/sample_cluster.cpp.obj	694d95a28ae2b87
+491	955	8171601632869306	sample_cluster.exe	6a782fe760bec551

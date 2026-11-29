@@ -1,0 +1,2 @@
+#pragma code_page(65001)
+1 /* CREATEPROCESS_MANIFEST_RESOURCE_ID */ 24 /* RT_MANIFEST */ "C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/CMakeFiles/sample_cluster.dir/embed.manifest"

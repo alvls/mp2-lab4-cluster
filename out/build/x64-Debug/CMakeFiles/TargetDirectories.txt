@@ -1,0 +1,10 @@
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/CMakeFiles/cluster_lib.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/CMakeFiles/sample_cluster.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/CMakeFiles/run_tests.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/CMakeFiles/test.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/gtest/CMakeFiles/gtest.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/gtest/CMakeFiles/test.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/gtest/CMakeFiles/edit_cache.dir
+C:/Users/PersikMarkiz/mp2-lab4-cluster/out/build/x64-Debug/gtest/CMakeFiles/rebuild_cache.dir
