@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcluster.a CMakeFiles/cluster.dir/src/cluster.cpp.o
+/usr/bin/ranlib libcluster.a

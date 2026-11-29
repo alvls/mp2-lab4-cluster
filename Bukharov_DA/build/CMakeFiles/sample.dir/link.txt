@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sample.dir/link.d CMakeFiles/sample.dir/samples/main_cluster.cpp.o -o sample  libcluster.a
