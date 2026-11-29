@@ -1,6 +1,0 @@
-/home/dblol/unn/mp2-lab4-cluster/Bukharov_DA/build/CMakeFiles/cluster.dir
-/home/dblol/unn/mp2-lab4-cluster/Bukharov_DA/build/CMakeFiles/gtest.dir
-/home/dblol/unn/mp2-lab4-cluster/Bukharov_DA/build/CMakeFiles/sample.dir
-/home/dblol/unn/mp2-lab4-cluster/Bukharov_DA/build/CMakeFiles/tests.dir
-/home/dblol/unn/mp2-lab4-cluster/Bukharov_DA/build/CMakeFiles/edit_cache.dir
-/home/dblol/unn/mp2-lab4-cluster/Bukharov_DA/build/CMakeFiles/rebuild_cache.dir
