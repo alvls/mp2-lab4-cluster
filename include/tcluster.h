@@ -7,45 +7,46 @@
 
 struct TTask {
     int id;
-    int time;
+    int duration;
 };
 
 class TCluster {
 private:
-    struct TServer {
-        bool is_busy = false;
-        int remaining_time = 0;
-        int current_task = -1;
+    struct TNode {
+        bool occupied = false;
+        int remaining = 0;
+        int task_id = -1;
     };
 
-    std::vector<TServer> servers;
-    TQueue<TTask> queue;
-    std::mt19937 generator{ std::random_device{}() };
+    struct TStats {
+        int total = 0;
+        int dropped = 0;
+        int finished = 0;
+        int in_queue = 0;
+        int idle_ticks = 0;
+        int busy_ticks = 0;
+    };
 
-    double tr = 0.6;
-    int next_task_id = 1;
+    std::vector<TNode> nodes;
+    TQueue<TTask> task_queue;
+    std::mt19937 rng;
+    double p_generate = 0.6;
+    int next_id = 1;
+    
+    TStats stats;
+    int total_time = 0;
 
-    int total_tasks = 0;
-    int rejected_tasks = 0;
-    int completed_tasks = 0;
-    int tasks_in_queue = 0;
-    int idle_ticks = 0;
-    int total_ticks = 0;
-    int busy_processor_ticks = 0;
-
-    int CountFreeServers() const;
-    void GenerateTask();
-    void StepCheckRunning();
-    void StepGenerate();
-    void StepQueue();
-    void StepStats();
-    void PrintTickStats(int tick) const;
+    int CountFreeNodes() const;
+    void GenerateNewTask();
+    void ProcessRunning();
+    void ProcessQueue();
+    void UpdateStats();
 
 public:
-    TCluster(int server_count, int max_queue_size);
+    TCluster(int nodes_count, int queue_size);
     void SetProbability(double p);
     void Simulate(int ticks);
-    void AddTask(int task_id, int execution_time);
+    void AddTask(int id, int duration);
     void PrintStats() const;
 
     int GetTotalTasks() const;
@@ -55,4 +56,5 @@ public:
     int GetIdleTicks() const;
     double GetAverageLoad() const;
 };
+
 #endif

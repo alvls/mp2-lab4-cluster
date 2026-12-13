@@ -9,55 +9,62 @@ const int MAX_Q = 50;
 
 template<typename T>
 class TQueue {
-protected:
-    size_t sz;
-    T* pMem;
-    int head, tail, count;
+private:
+    T* data;
+    size_t capacity;
+    int front, back, count;
+
 public:
     TQueue(int size) {
         if (size < MIN_Q || size > MAX_Q)
-            throw std::out_of_range("Queue size must be between 5 and 50");
-        sz = size; head = 0; tail = 0; count = 0;
-        pMem = new T[sz];
+            throw std::out_of_range("Queue size out of bounds");
+        capacity = size;
+        data = new T[capacity];
+        front = 0; back = 0; count = 0;
     }
-    ~TQueue() { delete[] pMem; }
+
+    ~TQueue() { delete[] data; }
 
     TQueue(const TQueue& other) {
-        sz = other.sz; head = other.head; tail = other.tail; count = other.count;
-        pMem = new T[other.sz];
-        std::copy(other.pMem, other.pMem + sz, pMem);
+        capacity = other.capacity;
+        front = other.front; back = other.back; count = other.count;
+        data = new T[capacity];
+        std::copy(other.data, other.data + capacity, data);
     }
 
-    void Push(const T& val) {
-        if (count == (int)sz) throw std::length_error("Queue is full");
-        pMem[tail] = val;
-        tail = (tail + 1) % sz;
-        count++;
-    }
-    T Pop() {
-        if (count == 0) throw std::out_of_range("Queue is empty");
-        T val = pMem[head];
-        head = (head + 1) % sz;
-        count--;
-        return val;
-    }
-    T Peek() const {
-        if (count == 0) throw std::out_of_range("Queue is empty");
-        return pMem[head];
-    }
-    bool is_empty() const { return count == 0; }
-    bool is_full() const { return count == (int)sz; }
-
-    friend void swap(TQueue& lhs, TQueue& rhs) noexcept {
-        std::swap(lhs.pMem, rhs.pMem);
-        std::swap(lhs.sz, rhs.sz);
-        std::swap(lhs.head, rhs.head);
-        std::swap(lhs.tail, rhs.tail);
-        std::swap(lhs.count, rhs.count);
-    }
-    TQueue& operator=(const TQueue& a) {
-        if (this != &a) { TQueue temp(a); swap(*this, temp); }
+    TQueue& operator=(const TQueue& other) {
+        if (this != &other) {
+            delete[] data;
+            capacity = other.capacity;
+            front = other.front; back = other.back; count = other.count;
+            data = new T[capacity];
+            std::copy(other.data, other.data + capacity, data);
+        }
         return *this;
     }
+
+    void Push(const T& value) {
+        if (count == (int)capacity) throw std::length_error("Queue overflow");
+        data[back] = value;
+        back = (back + 1) % capacity;
+        count++;
+    }
+
+    T Pop() {
+        if (count == 0) throw std::out_of_range("Queue underflow");
+        T value = data[front];
+        front = (front + 1) % capacity;
+        count--;
+        return value;
+    }
+
+    T Peek() const {
+        if (count == 0) throw std::out_of_range("Queue is empty");
+        return data[front];
+    }
+
+    bool isEmpty() const { return count == 0; }
+    bool isFull() const { return count == (int)capacity; }
 };
+
 #endif

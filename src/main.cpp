@@ -5,23 +5,31 @@
 int main() {
     setlocale(LC_ALL, "Russian");
     while (true) {
-        int P, Q, T;
-        double tr;
-        std::cout << "Процессоры P (1-64):     "; std::cin >> P;
-        std::cout << "Очередь Q (5-50):        "; std::cin >> Q;
-        std::cout << "Такты T (1-1000):        "; std::cin >> T;
-        std::cout << "Порог tr (0..1):         "; std::cin >> tr;
+        int nodes, q_size, ticks;
+        double prob;
+        
+        std::cout << "Введите количество серверов (1-64): ";
+        std::cin >> nodes;
+        std::cout << "Введите размер очереди (5-50): ";
+        std::cin >> q_size;
+        std::cout << "Введите количество тактов (1-1000): ";
+        std::cin >> ticks;
+        std::cout << "Введите вероятность появления задачи (0-1): ";
+        std::cin >> prob;
+
         try {
-            TCluster cluster(P, Q);
-            cluster.SetProbability(tr);
-            cluster.Simulate(T);
+            TCluster cluster(nodes, q_size);
+            cluster.SetProbability(prob);
+            cluster.Simulate(ticks);
             cluster.PrintStats();
         } catch (const std::exception& e) {
             std::cout << "Ошибка: " << e.what() << "\n";
         }
-        std::cout << "\nЗавершить? 1-да, 2-нет: ";
-        int a; std::cin >> a;
-        if (a == 1) break;
+
+        std::cout << "\nПродолжить? (1 - да, 0 - нет): ";
+        int choice;
+        std::cin >> choice;
+        if (choice == 0) break;
     }
     return 0;
 }
