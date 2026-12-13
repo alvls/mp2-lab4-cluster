@@ -14,7 +14,7 @@ target_link_libraries(sample_cluster PRIVATE cluster_lib)
 add_subdirectory(gtest)
 
 enable_testing()
-add_executable(run_tests test/test_main.cpp test/test_queue.cpp test/test_cluster.cpp)
-target_link_libraries(run_tests PRIVATE cluster_lib gtest)
+add_executable(test_cluster test/test_main.cpp test/test_queue.cpp test/test_cluster.cpp)
+target_link_libraries(test_cluster PRIVATE cluster_lib gtest)
 
-add_test(NAME ClusterTests COMMAND run_tests)
+add_test(NAME ClusterTests COMMAND test_cluster)
