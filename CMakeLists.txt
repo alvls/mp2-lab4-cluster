@@ -13,7 +13,7 @@ target_link_libraries(cluster_app cluster_lib)
 
 enable_testing()
 find_package(GTest REQUIRED)
-include_directories(${GTEST_INCLUDE_DIRS})
+include_directories(${GTEST_INCLUDE_DIRS}) 
 
 add_executable(cluster_tests tests/test_cluster.cpp)
 target_link_libraries(cluster_tests cluster_lib ${GTEST_LIBRARIES} pthread)
