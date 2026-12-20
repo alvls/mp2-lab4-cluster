@@ -1,13 +1,16 @@
-#include "tcluster.h"
+﻿#include "tcluster.h"
 #include <iostream>
 #include <locale>
+#include <windows.h>
 
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     setlocale(LC_ALL, "Russian");
     while (true) {
         int nodes, q_size, ticks;
         double prob;
-        
+
         std::cout << "Введите количество серверов (1-64): ";
         std::cin >> nodes;
         std::cout << "Введите размер очереди (5-50): ";
@@ -22,7 +25,8 @@ int main() {
             cluster.SetProbability(prob);
             cluster.Simulate(ticks);
             cluster.PrintStats();
-        } catch (const std::exception& e) {
+        }
+        catch (const std::exception& e) {
             std::cout << "Ошибка: " << e.what() << "\n";
         }
 

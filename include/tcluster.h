@@ -1,4 +1,4 @@
-#ifndef __TCLUSTER_H__
+﻿#ifndef __TCLUSTER_H__
 #define __TCLUSTER_H__
 
 #include <vector>
