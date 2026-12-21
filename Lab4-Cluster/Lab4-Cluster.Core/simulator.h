@@ -3,9 +3,8 @@
 #include "entities.h"
 #include "cluster_state.h"
 #include "scheduler.h"
+#include "event_queue.h"
 
-#include <queue>
-#include <vector>
 #include <memory>
 #include <random>
 #include <string>
@@ -15,14 +14,12 @@ namespace cluster {
 
     struct SimConfig {
         unsigned int seed = 42;
-        double horizon = 1000.0; // ¬рем€, до которого идет симул€ци€
+        double horizon = 1000.0;
 
-        // ѕараметры узлов
         int numNodes = 5;
         int cpuPerNode = 100;
         int ramPerNode = 1024;
 
-        // ѕараметры потока задач
         double arrivalRate = 0.5;
         int minCpuReq = 10;
         int maxCpuReq = 50;
@@ -34,33 +31,11 @@ namespace cluster {
         std::string schedulerName = "FirstFit";
     };
 
-    enum class EventType {
-        TaskArrival,
-        TaskFinished,
-        NodeFailed
-    };
-
-    struct Event {
-        double time;
-        EventType type;
-        TaskId taskId = -1;
-        NodeId nodeId = -1;
-        std::size_t sequence;
-    };
-
-    struct EventCompare {
-        bool operator()(const Event& a, const Event& b) const {
-            if (a.time != b.time) return a.time > b.time;
-            return a.sequence > b.sequence;
-        }
-    };
-
     class Simulator {
     public:
         explicit Simulator(const SimConfig& config);
 
         void run();
-
         void printMetrics() const;
 
     private:
@@ -68,7 +43,7 @@ namespace cluster {
         ClusterState state_;
         std::unique_ptr<Scheduler> scheduler_;
 
-        std::priority_queue<Event, std::vector<Event>, EventCompare> eventQueue_;
+        EventQueue eventQueue_;
         std::size_t eventSequence_ = 0;
 
         double currentTime_ = 0.0;

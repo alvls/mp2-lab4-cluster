@@ -21,8 +21,6 @@ namespace cluster {
         std::size_t sequence = 0;
     };
 
-    // —обственна€ реализаци€ очереди с приоритетом (min-heap).
-    // —обыти€ упор€дочены по времени, при равенстве времени Ч по sequence.
     class EventQueue {
     public:
         bool empty() const;
@@ -35,7 +33,6 @@ namespace cluster {
     private:
         std::vector<Event> heap_;
 
-        // true, если a должно быть обработано раньше b
         static bool comesBefore(const Event& a, const Event& b) {
             if (a.time != b.time) return a.time < b.time;
             return a.sequence < b.sequence;
@@ -45,4 +42,4 @@ namespace cluster {
         void siftDown(std::size_t index);
     };
 
-} // namespace cluster
+}
